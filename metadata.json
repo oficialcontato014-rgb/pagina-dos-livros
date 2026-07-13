@@ -1,0 +1,6 @@
+{
+  "name": "A Mente dos Filósofos",
+  "description": "Uma coleção digital prática e envolvente dos seis maiores pensadores da história.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

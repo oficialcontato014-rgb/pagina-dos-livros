@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+
+<script>
+  // Safe JSON.stringify monkeypatch to prevent third-party tracking scripts (like UTMify) from crashing on React DOM elements or circular objects
+  (function() {
+    var originalStringify = JSON.stringify;
+    JSON.stringify = function(value, replacer, space) {
+      try {
+        return originalStringify(value, replacer, space);
+      } catch (err) {
+        try {
+          var seen = typeof WeakSet !== 'undefined' ? new WeakSet() : [];
+          return originalStringify(value, function(key, val) {
+            if (typeof key === 'string' && key.indexOf('__react') === 0) {
+              return undefined;
+            }
+            if (val instanceof HTMLElement || (val && typeof val === 'object' && 'nodeType' in val)) {
+              return '[HTMLElement]';
+            }
+            if (typeof val === 'object' && val !== null) {
+              if (typeof WeakSet !== 'undefined') {
+                if (seen.has(val)) return undefined;
+                seen.add(val);
+              } else {
+                if (seen.indexOf(val) !== -1) return undefined;
+                seen.push(val);
+              }
+            }
+            if (replacer) {
+              return replacer(key, val);
+            }
+            return val;
+          }, space);
+        } catch (fallbackErr) {
+          return 'null';
+        }
+      }
+    };
+  })();
+</script>
+
+<script>
+  window.pixelId = "6a541c855913a01aaacc92bb";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+  document.head.appendChild(a);
+</script>
+
+<script
+  src="https://cdn.utmify.com.br/scripts/utms/latest.js"
+  data-utmify-prevent-xcod-sck
+  data-utmify-prevent-subids
+  async
+  defer
+></script>
+
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
